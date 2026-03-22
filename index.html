@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>WebWala - Website Solutions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: #f8f9fa;
+            color: #1a2c3e;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Navigation */
+        nav {
+            background: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1e6f5c;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 5px 10px;
+        }
+        
+        .nav-links a:hover {
+            color: #1e6f5c;
+        }
+        
+        /* Buttons */
+        .btn {
+            background: #1e6f5c;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #1e6f5c;
+            color: #1e6f5c;
+        }
+        
+        .btn:hover {
+            background: #0e4f40;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline:hover {
+            background: #1e6f5c;
+            color: white;
+        }
+        
+        /* Sections */
+        .hero, .themes-section, .pricing-section, .custom-section, .contact-section {
+            background: white;
+            margin: 30px 0;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #1a2c3e;
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        /* Theme Cards */
+        .themes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .theme-card {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #e9ecef;
+        }
+        
+        .theme-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .theme-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .price-tag {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #1e6f5c;
+            margin: 15px 0;
+        }
+        
+        .badge {
+            background: #e8f5e9;
+            color: #1e6f5c;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: inline-block;
+        }
+        
+        /* Pricing Cards */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .pricing-card {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #e9ecef;
+        }
+        
+        .pricing-card.popular {
+            border: 2px solid #1e6f5c;
+            background: white;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #1e6f5c;
+            margin: 20px 0;
+        }
+        
+        .features-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+        
+        .features-list li {
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        /* Form */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            font-size: 16px;
+            font-family: inherit;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #1e6f5c;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        /* Footer */
+        footer {
+            background: #1a2c3e;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            border-radius: 24px 24px 0 0;
+            margin-top: 40px;
+        }
+        
+        /* Alerts */
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            padding: 12px;
+            border-radius: 12px;
+            margin-top: 15px;
+            text-align: center;
+        }
+        
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 12px;
+            border-radius: 12px;
+            margin-top: 15px;
+            text-align: center;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            .hero, .themes-section, .pricing-section, .custom-section, .contact-section {
+                padding: 25px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            h2 {
+                font-size: 1.5rem;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            nav {
+                flex-direction: column;
+                text-align: center;
+            }
+            .nav-links {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">🌐 WebWala</div>
+    <div class="nav-links">
+        <a onclick="scrollToSection('home')">🏠 Home</a>
+        <a onclick="scrollToSection('themes')">🎨 Themes</a>
+        <a onclick="scrollToSection('pricing')">💰 Pricing</a>
+        <a onclick="scrollToSection('contact')">📞 Contact</a>
+    </div>
+    <button class="btn" onclick="scrollToSection('contact')">Get Quote</button>
+</nav>
+
+<div class="container">
+    <!-- Hero Section -->
+    <div id="home" class="hero">
+        <h1>Apni Dukan, Business Ya Brand Ke Liye <span style="color:#1e6f5c;">Professional Website</span> Banwaiye</h1>
+        <p style="font-size: 1.2rem; margin-bottom: 25px; color: #555;">Modern, fast aur attractive website jo aapke customers ko impress kare. Fully customized as per your needs.</p>
+        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+            <button class="btn" onclick="scrollToSection('contact')">📞 Free Consultation</button>
+            <button class="btn btn-outline" onclick="scrollToSection('themes')">✨ Explore Themes</button>
+        </div>
+    </div>
+
+    <!-- Themes Section -->
+    <div id="themes" class="themes-section">
+        <h2>🔥 Premium Website Themes</h2>
+        <p style="color: #666; margin-bottom: 20px;">Attractive designs for every business — E‑commerce, Local Shops, Portfolio, Cafes & more</p>
+        <div class="themes-grid">
+            <div class="theme-card" onclick="selectTheme('ShopKart', 7999)">
+                <div class="theme-icon">🛍️</div>
+                <h3>ShopKart</h3>
+                <p>Perfect for retail stores, garments, electronics</p>
+                <div class="price-tag">₹7,999</div>
+                <span class="badge">E‑commerce ready</span>
+            </div>
+            <div class="theme-card" onclick="selectTheme('FoodieHub', 6499)">
+                <div class="theme-icon">🍽️</div>
+                <h3>FoodieHub</h3>
+                <p>Restaurant, cafe, catering — online menu</p>
+                <div class="price-tag">₹6,499</div>
+                <span class="badge">Mobile friendly</span>
+            </div>
+            <div class="theme-card" onclick="selectTheme('BizPro', 8999)">
+                <div class="theme-icon">💼</div>
+                <h3>BizPro</h3>
+                <p>Corporate & service business — sleek layout</p>
+                <div class="price-tag">₹8,999</div>
+                <span class="badge">SEO ready</span>
+            </div>
+            <div class="theme-card" onclick="selectTheme('PortfolioX', 4999)">
+                <div class="theme-icon">🎨</div>
+                <h3>PortfolioX</h3>
+                <p>Photographers, freelancers, creators</p>
+                <div class="price-tag">₹4,999</div>
+                <span class="badge">Fast loading</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pricing Section -->
+    <div id="pricing" class="pricing-section">
+        <h2>💰 Affordable Plans (Market Standard)</h2>
+        <p style="color: #666; margin-bottom: 20px;">No hidden charges — transparent pricing. Har plan customized ho sakta hai!</p>
+        <div class="pricing-grid">
+            <div class="pricing-card" onclick="selectPlan('Basic Plan', 4999)">
+                <h3>Basic</h3>
+                <div class="price">₹4,999</div>
+                <ul class="features-list">
+                    <li>✅ 5 Pages Website</li>
+                    <li>✅ Mobile Responsive</li>
+                    <li>✅ Contact Form</li>
+                    <li>✅ 1 Year Domain + Hosting</li>
+                </ul>
+                <button class="btn">Select Plan</button>
+            </div>
+            <div class="pricing-card popular" onclick="selectPlan('Business Plan', 12999)">
+                <h3>Business ⭐</h3>
+                <div class="price">₹12,999</div>
+                <ul class="features-list">
+                    <li>✅ 10-12 Pages / E‑commerce</li>
+                    <li>✅ Payment Gateway Integration</li>
+                    <li>✅ WhatsApp / Chat Support</li>
+                    <li>✅ SEO + Google Maps Listing</li>
+                </ul>
+                <button class="btn">Select Plan</button>
+            </div>
+            <div class="pricing-card" onclick="selectPlan('Premium Plan', 24999)">
+                <h3>Premium</h3>
+                <div class="price">₹24,999</div>
+                <ul class="features-list">
+                    <li>✅ Full E‑commerce / Custom Web App</li>
+                    <li>✅ Unlimited Products / Pages</li>
+                    <li>✅ Advanced SEO + Speed Optimization</li>
+                    <li>✅ 1 Year Free Maintenance</li>
+                </ul>
+                <button class="btn">Select Plan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Section -->
+    <div class="custom-section" style="text-align: center; background: linear-gradient(135deg, #e8f5e9, #c8e6e5);">
+        <div style="font-size: 3rem;">✨</div>
+        <h3>Customized Website — Exactly As Per Your Demand</h3>
+        <p style="margin: 15px 0;">Agar aapko kuch unique chahiye, koi extra feature, design change, toh hum banayenge bilkul aapki requirement ke according.</p>
+        <p><strong>Starting from ₹7,999 only.</strong></p>
+        <button class="btn" onclick="selectCustom()" style="margin-top: 20px;">Request Custom Website →</button>
+    </div>
+
+    <!-- Contact Form -->
+    <div id="contact" class="contact-section">
+        <h2>📞 Apna website shuru karein</h2>
+        <p style="margin-bottom: 25px;">Bas niche apni details bharein, hum aapse contact karke discuss karenge aapki dukan ya business ke liye best solution.</p>
+        
+        <form id="inquiryForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <input type="text" id="name" placeholder="Aapka naam *" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="mobile" placeholder="Mobile Number *" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <input type="email" id="email" placeholder="Email (optional)">
+                </div>
+                <div class="form-group">
+                    <select id="interest">
+                        <option value="">Mujhe kya chahiye?</option>
+                        <option value="Ready-made Theme">Ready-made Theme (Basic/Shop)</option>
+                        <option value="Custom Website">Fully Customized Website</option>
+                        <option value="Ecommerce Site">E‑commerce Online Store</option>
+                        <option value="Other">Other / Not sure</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <textarea id="message" rows="3" placeholder="Apni requirement batayein — dukan ka type, color choice, koi special feature..."></textarea>
+            </div>
+            <button type="submit" class="btn" style="width: 100%;">Send Request → Get Free Quote</button>
+            <div id="formFeedback"></div>
+        </form>
+    </div>
+</div>
+
+<footer>
+    <p>🌐 WebWala — Aapki digital presence, hamari responsibility.</p>
+    <p style="margin-top: 10px;">📍 India | 📞 +91 8076808050 | ✉️ hello@webwala.in</p>
+    <p style="margin-top: 15px; opacity: 0.8;">© 2025 WebWala — Websites jo bechti hain websites 😉</p>
+</footer>
+
+<script>
+    // ============ APNA WHATSAPP NUMBER YAHAN CHANGE KAREIN ============
+    // Country code ke saath likhein (India ke liye 91 laga ke)
+    const YOUR_WHATSAPP_NUMBER = "918076808050";  // <-- ISE APNA NUMBER BADAL DEIN
+    
+    // Scroll to Section Function
+    function scrollToSection(sectionId) {
+        const element = document.getElementById(sectionId);
+        if(element) {
+            element.scrollIntoView({ behavior: 'smooth' });
+        }
+        if(sectionId === 'home') {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+    
+    // Select Theme Function
+    function selectTheme(themeName, price) {
+        scrollToSection('contact');
+        const interestSelect = document.getElementById('interest');
+        if(interestSelect) interestSelect.value = "Ready-made Theme";
+        
+        const msgField = document.getElementById('message');
+        const currentMsg = msgField.value;
+        const newMsg = currentMsg ? currentMsg + `\n\nInterested in: ${themeName} Theme (₹${price})` : `Interested in: ${themeName} Theme (₹${price})`;
+        msgField.value = newMsg;
+        
+        showFeedback(`✅ ${themeName} Theme selected! Please fill your details below.`, 'success');
+        
+        // Highlight message field
+        msgField.style.border = "2px solid #1e6f5c";
+        setTimeout(() => {
+            msgField.style.border = "";
+        }, 2000);
+    }
+    
+    // Select Plan Function
+    function selectPlan(planName, price) {
+        scrollToSection('contact');
+        const interestSelect = document.getElementById('interest');
+        if(interestSelect) interestSelect.value = "Custom Website";
+        
+        const msgField = document.getElementById('message');
+        const currentMsg = msgField.value;
+        const newMsg = currentMsg ? currentMsg + `\n\nSelected Plan: ${planName} (₹${price})` : `Selected Plan: ${planName} (₹${price})`;
+        msgField.value = newMsg;
+        
+        showFeedback(`✅ ${planName} selected! Fill your details to proceed.`, 'success');
+    }
+    
+    // Select Custom Function
+    function selectCustom() {
+        scrollToSection('contact');
+        const interestSelect = document.getElementById('interest');
+        if(interestSelect) interestSelect.value = "Custom Website";
+        
+        showFeedback(`✅ Custom Website option selected! Tell us your requirements.`, 'success');
+        
+        const msgField = document.getElementById('message');
+        msgField.focus();
+    }
+    
+    // Show Feedback Message
+    function showFeedback(msg, type) {
+        const feedbackDiv = document.getElementById('formFeedback');
+        feedbackDiv.innerHTML = `<div class="alert-${type}">${msg}</div>`;
+        setTimeout(() => {
+            feedbackDiv.innerHTML = '';
+        }, 4000);
+    }
+    
+    // Form Submit Handler - WhatsApp Integration
+    const form = document.getElementById('inquiryForm');
+    
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Get form values
+        const name = document.getElementById('name').value.trim();
+        const mobile = document.getElementById('mobile').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const interest = document.getElementById('interest').value;
+        const message = document.getElementById('message').value.trim();
+        
+        // Validation
+        if(!name) {
+            showFeedback('⚠️ Kripya apna naam likhein', 'error');
+            return;
+        }
+        if(!mobile) {
+            showFeedback('⚠️ Kripya mobile number likhein', 'error');
+            return;
+        }
+        
+        // Create WhatsApp Message
+        let whatsappMsg = `*📢 NEW WEBSITE INQUIRY*%0A%0A`;
+        whatsappMsg += `*Name:* ${name}%0A`;
+        whatsappMsg += `*Mobile:* ${mobile}%0A`;
+        if(email) whatsappMsg += `*Email:* ${email}%0A`;
+        whatsappMsg += `*Interest:* ${interest || "Not specified"}%0A`;
+        if(message) whatsappMsg += `%0A*Requirement:*%0A${message}%0A`;
+        whatsappMsg += `%0A*Source:* WebWala Website`;
+        
+        // Open WhatsApp
+        const whatsappURL = `https://wa.me/${YOUR_WHATSAPP_NUMBER}?text=${whatsappMsg}`;
+        window.open(whatsappURL, '_blank');
+        
+        // Show Success Message
+        showFeedback('✅ Thank you! WhatsApp open ho raha hai. Message bhej denge, hum aapse contact karenge!', 'success');
+        
+        // Optional: Clear form after submit
+        // document.getElementById('name').value = '';
+        // document.getElementById('mobile').value = '';
+        // document.getElementById('message').value = '';
+    });
+    
+    console.log("✅ Website Ready! All buttons working. WhatsApp: " + YOUR_WHATSAPP_NUMBER);
+</script>
+</body>
+</html>
